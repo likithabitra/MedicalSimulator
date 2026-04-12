@@ -1,0 +1,80 @@
+START
+You are managing a patient in the emergency department.
+
+A 34-year-old female presents with high fever, chills, and weakness.
+
+She appears confused and lethargic.
+
+Vitals:
+- BP: 90/60 mmHg
+- HR: 120 bpm
+- Temp: 39.5°C
+- SpO2: 94%
+
+1: Assess for infection source -> ASSESS
+2: Give antipyretics only -> FAIL_DELAY
+3: Start IV fluids immediately -> FLUIDS
+
+---
+
+ASSESS
+Patient reports severe abdominal pain.
+
+Possible infection source identified.
+
+1: Order blood tests and cultures -> TESTS
+2: Ignore and treat symptomatically -> FAIL_DELAY
+
+---
+
+FLUIDS
+IV fluids started.
+
+Blood pressure slightly improves but patient remains unstable.
+
+1: Start broad-spectrum antibiotics -> ANTIBIOTICS
+2: Wait for lab confirmation -> FAIL_DELAY
+
+---
+
+TESTS
+Lab results indicate elevated WBC and possible infection.
+
+1: Start antibiotics -> ANTIBIOTICS
+2: Delay treatment -> FAIL_DELAY
+
+---
+
+ANTIBIOTICS
+Antibiotics administered promptly.
+
+Patient condition begins stabilizing.
+
+1: Admit to ICU -> ICU
+2: Continue observation without escalation -> FAIL_DELAY
+
+---
+
+ICU
+Patient receives intensive monitoring and support.
+
+1: Manage sepsis aggressively -> SUCCESS_GOOD
+2: Reduce monitoring early -> FAIL_DELAY
+
+---
+
+SUCCESS_GOOD
+SUCCESS: Early recognition and aggressive treatment controlled the infection.
+The patient stabilized and recovered under ICU care.
+
+---
+
+FAIL_DELAY
+FAILURE: Delay in treatment allowed the infection to progress.
+The patient developed severe sepsis and could not be stabilized.
+
+---
+
+FAIL_CRITICAL
+CRITICAL FAILURE: Septic shock led to multi-organ failure.
+Despite all efforts, the patient did not survive.

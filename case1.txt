@@ -1,0 +1,92 @@
+START
+You are the only doctor on duty in the emergency room.
+
+A 58-year-old male presents with severe chest pain radiating to the left arm.
+
+He is sweating heavily and appears anxious.
+
+Vitals:
+- BP: 160/100 mmHg
+- HR: 110 bpm
+- SpO2: 92%
+
+1: Order ECG immediately -> ECG
+2: Begin pain management -> PAIN
+3: Take focused history -> HISTORY
+
+---
+
+ECG
+ECG results show ST-segment elevation.
+
+This indicates a serious cardiac condition.
+
+1: Diagnose condition -> DIAGNOSIS
+2: Start treatment without diagnosis -> FAIL_DELAY
+
+---
+
+DIAGNOSIS
+Based on findings, what is your diagnosis?
+
+1: Myocardial infarction -> CORRECT
+2: Acid reflux -> WRONG
+3: Panic attack -> WRONG
+
+---
+
+CORRECT
+Correct diagnosis.
+
+1: Transfer to ICU immediately -> ICU
+2: Delay intervention -> FAIL_DELAY
+
+---
+
+WRONG
+Incorrect diagnosis leads to inappropriate treatment.
+
+1: Re-evaluate patient -> ECG
+2: Continue incorrect treatment -> FAIL_CRITICAL
+
+---
+
+ICU
+Patient stabilized under monitoring.
+
+1: Perform angiography -> SUCCESS_GOOD
+2: Delay procedure -> FAIL_DELAY
+
+---
+
+PAIN
+Pain reduces but cause remains untreated.
+
+1: Order ECG -> ECG
+2: Continue symptomatic treatment -> FAIL_DELAY
+
+---
+
+HISTORY
+History suggests cardiac risk.
+
+1: Order ECG -> ECG
+2: Treat based on assumption -> FAIL_DELAY
+
+---
+
+SUCCESS_GOOD
+SUCCESS: Rapid diagnosis and intervention saved the patient.
+The patient is stable and transferred for further cardiac care.
+
+---
+
+FAIL_DELAY
+FAILURE: Delay in critical decision-making led to deterioration.
+The patient developed complications and could not be stabilized.
+
+---
+
+FAIL_CRITICAL
+CRITICAL FAILURE: Incorrect management led to cardiac arrest.
+Resuscitation attempts were unsuccessful. The patient could not be saved.

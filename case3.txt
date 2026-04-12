@@ -1,0 +1,73 @@
+START
+You are the first responder in the emergency room.
+
+A 27-year-old male arrives after a road traffic accident.
+
+He is bleeding heavily from the abdomen and appears disoriented.
+
+Vitals:
+- BP: 80/50 mmHg
+- HR: 130 bpm
+- SpO2: 89%
+
+1: Control bleeding immediately -> BLEED
+2: Check history -> FAIL_DELAY
+3: Order imaging first -> IMAGING
+
+---
+
+BLEED
+Bleeding control initiated.
+
+Patient still unstable.
+
+1: Start IV fluids and blood transfusion -> TRANSFUSION
+2: Delay further action -> FAIL_DELAY
+
+---
+
+IMAGING
+Imaging ordered before stabilizing patient.
+
+Condition worsens rapidly.
+
+1: Proceed to surgery -> SURGERY
+2: Continue diagnostics -> FAIL_CRITICAL
+
+---
+
+TRANSFUSION
+Blood transfusion started.
+
+Vitals improving slightly.
+
+1: Prepare for emergency surgery -> SURGERY
+2: Wait and monitor -> FAIL_DELAY
+
+---
+
+SURGERY
+Emergency surgery initiated.
+
+Internal bleeding identified and managed.
+
+1: Complete surgical repair -> SUCCESS_GOOD
+2: Delay closure -> FAIL_DELAY
+
+---
+
+SUCCESS_GOOD
+SUCCESS: Rapid hemorrhage control and timely surgery saved the patient.
+The patient stabilized post-operation.
+
+---
+
+FAIL_DELAY
+FAILURE: Delayed intervention caused continued blood loss.
+The patient went into shock and could not recover.
+
+---
+
+FAIL_CRITICAL
+CRITICAL FAILURE: Severe hemorrhage led to irreversible shock.
+Resuscitation attempts failed. The patient could not be saved.
